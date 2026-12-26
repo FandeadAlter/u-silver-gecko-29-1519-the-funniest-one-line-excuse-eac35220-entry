@@ -6,7 +6,7 @@
 
 ## Dimmed Lights, Warm Fan: Entrapment
 
-A deterministic one-line excuse for falling asleep in a meeting. The program writes the exact 116-character entry below to `entry.txt` in `OUTPUT_DIR` (default `/output`), asserting it is a single line of at most 160 characters:
+A deterministic one-line excuse for falling asleep in a meeting. The program writes the exact 116-character entry below to `entry.txt` in `OUTPUT_DIR` (default `/output`), with no trailing newline, after validating it is a single line of at most 160 characters:
 
 > You dimmed the lights, turned on a warm projector fan, and spoke in a soothing monotone—honestly, that's entrapment.
 
