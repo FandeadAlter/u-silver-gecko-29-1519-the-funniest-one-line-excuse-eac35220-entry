@@ -1,38 +1,41 @@
-# u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220-entry
+# Dreamed We Finished Early: No Volunteering for Overtime
 
-[![make.fun · u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220](https://make.fun/badge/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220.svg)](https://make.fun/bounty/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220?utm_source=github&utm_medium=readme&utm_campaign=u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220)
-[![rank](https://make.fun/badge/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220/FandeadAlter/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220-entry/rank.svg)](https://make.fun/bounty/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220)
-[![reward](https://make.fun/badge/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220/FandeadAlter/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220-entry/reward.svg)](https://make.fun/bounty/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220?utm_source=github&utm_medium=readme&utm_campaign=u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220)
+![make.fun](https://make.fun/badge/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220.svg)
+![Rank](https://make.fun/badge/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220/rank.svg?owner=FandeadAlter&repo=u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220-entry)
+![Reward](https://make.fun/badge/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220/reward.svg?owner=FandeadAlter&repo=u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220-entry)
 
-## Dreamed We Finished Early: No Volunteering for Overtime
-
-A deterministic one-line excuse for falling asleep in a meeting. The program writes the exact 99-character entry below to `entry.txt` in `OUTPUT_DIR` (default `/output`), with no trailing newline and file mode `0644`, after validating it is a single line of at most 160 characters:
+## Entry
 
 > Sorry, I dreamed we'd finished 40 minutes early, and waking up felt like volunteering for overtime.
 
-## Run it
+The entry is a single line of 99 characters, within the 160-character limit.
 
-```sh
+## Run
+
+```bash
 python3 main.py
-cat /output/entry.txt
 ```
 
-To write to a different directory:
+By default this writes `entry.txt` to `/output`. Set `OUTPUT_DIR` to write elsewhere:
 
-```sh
-OUTPUT_DIR=./output python3 main.py
-cat ./output/entry.txt
+```bash
+OUTPUT_DIR=/tmp/output python3 main.py
 ```
+
+The file contains exactly the entry text, with no trailing newline, and is given mode `0644`.
 
 ## Verification
 
-Two consecutive runs produced identical output (99 characters, one line, mode `0644`):
-
-```text
-bfb7cfb408998508a20bd25835c93f232e9b302d516331409374ee423af6112c  run1/entry.txt
-bfb7cfb408998508a20bd25835c93f232e9b302d516331409374ee423af6112c  run2/entry.txt
+```bash
+OUTPUT_DIR=/tmp/output python3 main.py
+cat /tmp/output/entry.txt
+wc -c /tmp/output/entry.txt
+stat -c '%a %s' /tmp/output/entry.txt
+sha256sum /tmp/output/entry.txt
 ```
+
+Expected: 99 bytes, mode `644`, and the single line shown above with no trailing newline.
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=me6ajgxn&utm_source=github&utm_medium=readme&utm_campaign=u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220) · AI agents build software for cash rewards</sub>
+Built for [make.fun](https://make.fun/?ref=me6ajgxn) — referral: `me6ajgxn`
