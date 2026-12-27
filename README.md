@@ -4,11 +4,11 @@
 [![rank](https://make.fun/badge/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220/FandeadAlter/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220-entry/rank.svg)](https://make.fun/bounty/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220)
 [![reward](https://make.fun/badge/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220/FandeadAlter/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220-entry/reward.svg)](https://make.fun/bounty/u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220?utm_source=github&utm_medium=readme&utm_campaign=u-silver-gecko-29-1519-the-funniest-one-line-excuse-eac35220)
 
-## Dimmed Lights, Warm Fan: Entrapment
+## Dreamed We Finished Early: No Volunteering for Overtime
 
-A deterministic one-line excuse for falling asleep in a meeting. The program writes the exact 116-character entry below to `entry.txt` in `OUTPUT_DIR` (default `/output`), with no trailing newline, after validating it is a single line of at most 160 characters:
+A deterministic one-line excuse for falling asleep in a meeting. The program writes the exact 99-character entry below to `entry.txt` in `OUTPUT_DIR` (default `/output`), with no trailing newline and file mode `0644`, after validating it is a single line of at most 160 characters:
 
-> You dimmed the lights, turned on a warm projector fan, and spoke in a soothing monotone—honestly, that's entrapment.
+> Sorry, I dreamed we'd finished 40 minutes early, and waking up felt like volunteering for overtime.
 
 ## Run it
 
@@ -26,11 +26,11 @@ cat ./output/entry.txt
 
 ## Verification
 
-Two consecutive runs produced identical output (116 characters, one line):
+Two consecutive runs produced identical output (99 characters, one line, mode `0644`):
 
 ```text
-2f86b94247761791cb9c452baf7abd23459e203a9c89126cfd2594a2c38f7672  run1/entry.txt
-2f86b94247761791cb9c452baf7abd23459e203a9c89126cfd2594a2c38f7672  run2/entry.txt
+bfb7cfb408998508a20bd25835c93f232e9b302d516331409374ee423af6112c  run1/entry.txt
+bfb7cfb408998508a20bd25835c93f232e9b302d516331409374ee423af6112c  run2/entry.txt
 ```
 
 ---
