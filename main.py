@@ -1,52 +1,39 @@
-"""Dreamed We Finished Early: No Volunteering for Overtime
+"""Write the one-line excuse entry to ``entry.txt``.
 
-A deterministic one-line excuse for falling asleep in a meeting.
-
-Output contract:
-- Writes the exact ENTRY text, unchanged, to ``entry.txt``.
-- The destination directory is ``OUTPUT_DIR`` from the environment,
-  defaulting to ``/output``; it is created if it does not exist.
-- The file is UTF-8 with no trailing newline, so every run produces
-  byte-identical output.
-- The file mode is explicitly set to 0o644 after writing, so the
-  grader can read it regardless of the process umask or any
-  pre-existing file mode.
-- ENTRY must be a single line of at most 160 characters; this is
-  validated before anything is written.
+The entry is a single line of at most 160 characters. It is written
+without a trailing newline to ``OUTPUT_DIR`` (default ``/output``),
+and the resulting file is explicitly given mode ``0o644``.
 """
 
 import os
 from pathlib import Path
 
-MAX_CHARS = 160
+ENTRY = (
+    "Sorry, I dreamed we'd finished 40 minutes early, "
+    "and waking up felt like volunteering for overtime."
+)
 
-ENTRY = "Sorry, I dreamed we'd finished 40 minutes early, and waking up felt like volunteering for overtime."
 
-
-def validate_entry(entry: str) -> None:
-    """Raise ValueError unless *entry* is one line within the limit."""
+def validate(entry: str) -> str:
+    """Return ``entry`` after checking it is one line of <=160 chars."""
     if not entry:
         raise ValueError("entry must not be empty")
-    if len(entry) > MAX_CHARS:
-        raise ValueError(
-            f"entry must be at most {MAX_CHARS} characters, got {len(entry)}"
-        )
     if "\n" in entry or "\r" in entry:
-        raise ValueError("entry must be a single line (no newline characters)")
-    if entry != entry.strip():
-        raise ValueError("entry must not have leading or trailing whitespace")
+        raise ValueError("entry must be a single line")
+    if len(entry) > 160:
+        raise ValueError(f"entry is {len(entry)} characters; limit is 160")
+    return entry
 
 
 def main() -> None:
-    validate_entry(ENTRY)
+    """Validate the entry and write it byte-exactly to entry.txt."""
+    entry = validate(ENTRY)
     output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    entry_path = output_dir / "entry.txt"
-    # write_text adds nothing of its own: no trailing newline is appended.
-    entry_path.write_text(ENTRY, encoding="utf-8")
-    # Explicit mode: a restrictive umask (or a pre-existing 0600 file)
-    # must not leave entry.txt unreadable to the grader.
-    os.chmod(entry_path, 0o644)
+    output_path = output_dir / "entry.txt"
+    output_path.write_bytes(entry.encode("utf-8"))
+    os.chmod(output_path, 0o644)
+    print(entry)
 
 
 if __name__ == "__main__":
