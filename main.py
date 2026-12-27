@@ -22,6 +22,10 @@ def validate(entry: str) -> str:
         raise ValueError("entry must be a single line")
     if len(entry) > 160:
         raise ValueError(f"entry is {len(entry)} characters; limit is 160")
+    if entry[-1] not in ".!?":
+        raise ValueError("entry must end with terminal punctuation (. ! ?)")
+    if entry != entry.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     return entry
 
 
@@ -29,6 +33,10 @@ def main() -> None:
     """Validate the entry and write it byte-exactly to entry.txt."""
     entry = validate(ENTRY)
     output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+    if output_dir.exists() and not output_dir.is_dir():
+        raise NotADirectoryError(
+            f"OUTPUT_DIR={output_dir} exists but is not a directory"
+        )
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "entry.txt"
     output_path.write_bytes(entry.encode("utf-8"))
